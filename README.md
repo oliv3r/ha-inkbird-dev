@@ -21,8 +21,18 @@ thermometer:
    for `IDT-34c-B`, so Home Assistant never offers it as a discovered device.
    This override adds one.
 
-Both will be proposed upstream (to inkbird-ble and home-assistant/core) once
-they are confirmed working.
+It also drops the two probe slots the 4-port unit never uses (5 and 6), and
+adds the unit's settings as entities while it is connected:
+
+- **Display unit** (°C/°F, display only; readings are always reported in °C)
+- **Sound** (the buzzer; the app calls this "Mute")
+- **Display brightness**
+- **Probe 1-4 high alarm** and **low alarm** (disabled by default): the unit
+  beeps when a probe passes it. Set 0 to turn an alarm off.
+- **Stop alarm** button
+
+All of these will be proposed upstream (to inkbird-ble and home-assistant/core)
+once they are confirmed working.
 
 ## Install
 

@@ -70,6 +70,11 @@ class INKBIRDActiveBluetoothProcessorCoordinator(
             scan_duration=ACTIVE_SCAN_DURATION,
         )
 
+    @property
+    def inkbird_data(self) -> INKBIRDBluetoothDeviceData:
+        """Return the device data parser, which also holds the device settings."""
+        return self._data
+
     async def async_init(self) -> None:
         """Initialize the coordinator."""
         self._data = INKBIRDBluetoothDeviceData(
