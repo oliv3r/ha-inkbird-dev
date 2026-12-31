@@ -47,7 +47,8 @@ class INKBIRDBrightnessNumber(INKBIRDSettingEntity, NumberEntity):
     _attr_translation_key = "display_brightness"
     _attr_native_unit_of_measurement = PERCENTAGE
     _attr_native_min_value = 10
-    _attr_native_max_value = 100
+    # The unit refuses 100 %.
+    _attr_native_max_value = 99
     _attr_native_step = 1
     _attr_mode = NumberMode.SLIDER
 
