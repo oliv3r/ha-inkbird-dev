@@ -1,14 +1,35 @@
-# INKBIRD (dev)
+# INKBIRD (temporary IDT-34c-B fix)
 
-Test build of Home Assistant's built-in `inkbird` integration (from core
-2026.12.4) that overrides it with a patched
-[inkbird-ble](https://github.com/oliv3r/inkbird-ble/tree/idt34-login):
+> **This is a temporary override.** Remove it as soon as the changes below are
+> merged and released in Home Assistant. Home Assistant then falls back to its
+> built-in INKBIRD integration, with no further changes needed. It is not
+> maintained beyond that point.
 
-- IDT-34c-B: performs the `fb`/`fc` login on `ff02` so the unit streams probe
-  temperatures instead of only reporting battery
-  ([inkbird-ble#266](https://github.com/Bluetooth-Devices/inkbird-ble/issues/266)).
-- Adds a Bluetooth discovery matcher for `IDT-34c-B`.
+This is a copy of Home Assistant's built-in `inkbird` integration (from core
+2026.12.4) with two additions for the INKBIRD IDT-34c-B 4-probe BBQ
+thermometer:
 
-Install through the Marketplace as a custom integration repository, restart
-Home Assistant, and existing INKBIRD config entries use this version. Remove it
-to fall back to the built-in integration.
+1. **Login (`fb`/`fc` handshake):** the thermometer only sends probe
+   temperatures after a login, and drops the connection after a minute or two
+   without one. The built-in integration skips it, so only the battery level
+   appears
+   ([inkbird-ble#266](https://github.com/Bluetooth-Devices/inkbird-ble/issues/266)).
+   This override uses
+   [a patched inkbird-ble](https://github.com/oliv3r/inkbird-ble/tree/idt34-login)
+   that does the same login as the official app.
+2. **Bluetooth auto-detection:** the built-in integration has no discovery rule
+   for `IDT-34c-B`, so Home Assistant never offers it as a discovered device.
+   This override adds one.
+
+Both will be proposed upstream (to inkbird-ble and home-assistant/core) once
+they are confirmed working.
+
+## Install
+
+1. In the Marketplace, add `https://github.com/oliv3r/ha-inkbird-dev` as a
+   custom repository of type **Integration**, then install it.
+2. Restart Home Assistant. Existing INKBIRD entries switch to this version.
+
+## Remove
+
+Uninstall it from the Marketplace and restart Home Assistant.

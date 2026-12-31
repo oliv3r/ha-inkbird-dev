@@ -1,6 +1,6 @@
 {
   "domain": "inkbird",
-  "name": "INKBIRD (dev)",
+  "name": "INKBIRD (temporary IDT-34c-B fix)",
   "bluetooth": [
     {
       "connectable": false,
