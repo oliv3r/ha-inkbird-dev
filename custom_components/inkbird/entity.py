@@ -6,7 +6,7 @@ from collections.abc import Awaitable, Callable
 from typing import Any
 
 from bleak.exc import BleakError
-from inkbird_ble import INKBIRDNotConnectedError, Model
+from inkbird_ble import INKBIRDCommandError, Model
 
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH, DeviceInfo
@@ -49,7 +49,7 @@ class INKBIRDSettingEntity(Entity):
     async def _async_command(self, command: Callable[[], Awaitable[Any]]) -> None:
         try:
             await command()
-        except (INKBIRDNotConnectedError, BleakError) as err:
+        except (INKBIRDCommandError, BleakError) as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="command_failed",

@@ -27,6 +27,9 @@
   },
   "entity": {
     "button": {
+      "beep": {
+        "name": "Beep"
+      },
       "stop_alarm": {
         "name": "Stop alarm"
       }

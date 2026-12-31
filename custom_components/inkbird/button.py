@@ -1,4 +1,4 @@
-"""Stop-alarm button for the INKBIRD IDT-34c-B."""
+"""Buttons for the INKBIRD IDT-34c-B."""
 
 from __future__ import annotations
 
@@ -15,9 +15,14 @@ async def async_setup_entry(
     entry: INKBIRDConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up the stop-alarm button."""
+    """Set up the buttons."""
     if has_settings(entry.runtime_data):
-        async_add_entities([INKBIRDStopAlarmButton(entry.runtime_data, "stop_alarm")])
+        async_add_entities(
+            [
+                INKBIRDStopAlarmButton(entry.runtime_data, "stop_alarm"),
+                INKBIRDBeepButton(entry.runtime_data, "beep"),
+            ]
+        )
 
 
 class INKBIRDStopAlarmButton(INKBIRDSettingEntity, ButtonEntity):
@@ -28,3 +33,13 @@ class INKBIRDStopAlarmButton(INKBIRDSettingEntity, ButtonEntity):
     async def async_press(self) -> None:
         """Silence the alarm."""
         await self._async_command(self._data.async_stop_alarm)
+
+
+class INKBIRDBeepButton(INKBIRDSettingEntity, ButtonEntity):
+    """Make the unit beep to find it (needs a plugged-in probe)."""
+
+    _attr_translation_key = "beep"
+
+    async def async_press(self) -> None:
+        """Beep."""
+        await self._async_command(self._data.async_beep)
