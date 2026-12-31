@@ -46,7 +46,7 @@ class INKBIRDBrightnessNumber(INKBIRDSettingEntity, NumberEntity):
     _attr_entity_category = EntityCategory.CONFIG
     _attr_translation_key = "display_brightness"
     _attr_native_unit_of_measurement = PERCENTAGE
-    _attr_native_min_value = 10
+    _attr_native_min_value = 0  # EXPERIMENT
     # The unit refuses 100 %.
     _attr_native_max_value = 99
     _attr_native_step = 1
