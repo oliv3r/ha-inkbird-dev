@@ -1,0 +1,94 @@
+{
+  "domain": "inkbird",
+  "name": "INKBIRD (dev)",
+  "bluetooth": [
+    {
+      "connectable": false,
+      "local_name": "sps"
+    },
+    {
+      "connectable": false,
+      "local_name": "Inkbird*"
+    },
+    {
+      "connectable": false,
+      "local_name": "iBBQ*"
+    },
+    {
+      "connectable": false,
+      "local_name": "xBBQ*"
+    },
+    {
+      "connectable": false,
+      "local_name": "tps"
+    },
+    {
+      "connectable": false,
+      "local_name": "ITH-11-B"
+    },
+    {
+      "connectable": false,
+      "local_name": "ITH-13-B"
+    },
+    {
+      "connectable": false,
+      "local_name": "ITH-21-B"
+    },
+    {
+      "connectable": false,
+      "local_name": "IBS-P02B"
+    },
+    {
+      "connectable": true,
+      "local_name": "Ink@IAM-T1"
+    },
+    {
+      "connectable": true,
+      "local_name": "Ink@IAM-T2"
+    },
+    {
+      "connectable": true,
+      "manufacturer_data_start": [
+        65,
+        67,
+        45
+      ],
+      "manufacturer_id": 12628
+    },
+    {
+      "connectable": false,
+      "manufacturer_data_start": [
+        0,
+        98,
+        0
+      ],
+      "manufacturer_id": 12884
+    },
+    {
+      "connectable": true,
+      "local_name": "IDT-34c-B"
+    }
+  ],
+  "categories": [
+    "sensors.temperature_humidity",
+    "appliances_cleaning.cooking"
+  ],
+  "codeowners": [
+    "@oliv3r"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "bluetooth"
+  ],
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/oliv3r/ha-inkbird-dev",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "requirements": [
+    "inkbird-ble @ git+https://github.com/oliv3r/inkbird-ble@d669471cd428dc25148b3de78f22acd1afa6d92c"
+  ],
+  "issue_tracker": "https://github.com/oliv3r/ha-inkbird-dev/issues",
+  "version": "2026.12.4.1"
+}
