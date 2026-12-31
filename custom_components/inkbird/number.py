@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 from inkbird_ble import IDT34cBProbeAlarm
 
 from homeassistant.components.number import (
@@ -12,6 +14,10 @@ from homeassistant.components.number import (
 from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.util.percentage import (
+    percentage_to_ranged_value,
+    ranged_value_to_percentage,
+)
 
 from .coordinator import (
     INKBIRDActiveBluetoothProcessorCoordinator,
@@ -20,6 +26,8 @@ from .coordinator import (
 from .entity import INKBIRDSettingEntity, has_settings
 
 PROBES = range(1, 5)
+# The unit's display levels (it refuses 0 and 100).
+BRIGHTNESS_LEVELS = (1, 99)
 
 
 async def async_setup_entry(
@@ -41,25 +49,27 @@ async def async_setup_entry(
 
 
 class INKBIRDBrightnessNumber(INKBIRDSettingEntity, NumberEntity):
-    """Display brightness."""
+    """Display brightness, shown as 1-100 % over the unit's levels 1-99."""
 
     _attr_entity_category = EntityCategory.CONFIG
     _attr_translation_key = "display_brightness"
     _attr_native_unit_of_measurement = PERCENTAGE
-    _attr_native_min_value = 0  # EXPERIMENT
-    # The unit refuses 100 %.
-    _attr_native_max_value = 99
+    _attr_native_min_value = 1
+    _attr_native_max_value = 100
     _attr_native_step = 1
-    _attr_mode = NumberMode.SLIDER
+    _attr_mode = NumberMode.BOX
 
     @property
     def native_value(self) -> int | None:
         """Return the brightness."""
-        return self._data.settings.brightness
+        if (level := self._data.settings.brightness) is None:
+            return None
+        return ranged_value_to_percentage(BRIGHTNESS_LEVELS, level)
 
     async def async_set_native_value(self, value: float) -> None:
         """Set the brightness."""
-        await self._async_command(lambda: self._data.async_set_brightness(int(value)))
+        level = math.ceil(percentage_to_ranged_value(BRIGHTNESS_LEVELS, value))
+        await self._async_command(lambda: self._data.async_set_brightness(level))
 
 
 class INKBIRDProbeAlarmNumber(INKBIRDSettingEntity, NumberEntity):

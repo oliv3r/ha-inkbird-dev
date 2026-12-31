@@ -26,7 +26,7 @@ adds the unit's settings as entities while it is connected:
 
 - **Display unit** (°C/°F, display only; readings are always reported in °C)
 - **Sound** (the buzzer; the app calls this "Mute")
-- **Display brightness** (10-99 %; the unit refuses 100 %)
+- **Display brightness** (1-100 %, scaled onto the unit's 99 levels)
 - **Probe 1-4 high alarm** and **low alarm** (disabled by default): the unit
   beeps when a probe passes it. Set 0 to turn an alarm off.
 - **Stop alarm** button
