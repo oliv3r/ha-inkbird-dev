@@ -30,6 +30,9 @@ adds the unit's settings as entities while it is connected:
 - **Probe 1-4 high alarm** and **low alarm** (disabled by default): the unit
   beeps when a probe passes it. Set 0 to turn an alarm off.
 - **Stop alarm** button
+- **Pairing** when adding the unit: press its power button while the BL
+  indicator blinks to confirm it is yours, as in the official app. If the unit
+  does not answer you can continue without pairing; it works either way.
 
 All of these will be proposed upstream (to inkbird-ble and home-assistant/core)
 once they are confirmed working.

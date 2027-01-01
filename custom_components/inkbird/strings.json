@@ -14,7 +14,22 @@
           "address": "[%key:common::config_flow::data::device%]"
         },
         "description": "[%key:component::bluetooth::config::step::user::description%]"
+      },
+      "pair": {
+        "title": "Pair with {name}",
+        "description": "Select **Submit**, then press the power button on {name} once while its BL indicator blinks (within 30 seconds). This confirms the unit is yours."
+      },
+      "pair_failed": {
+        "title": "Pairing not confirmed",
+        "description": "{name} did not confirm the button press. It may be out of range, connected to something else, or its firmware may not support pairing.",
+        "menu_options": {
+          "pair": "Try again",
+          "skip_pair": "Continue without pairing"
+        }
       }
+    },
+    "progress": {
+      "pairing": "Press the power button on {name} while its BL indicator blinks."
     }
   },
   "exceptions": {
@@ -29,9 +44,6 @@
     "button": {
       "stop_alarm": {
         "name": "Stop alarm"
-      },
-      "pair_test": {
-        "name": "Pair (test)"
       }
     },
     "number": {
