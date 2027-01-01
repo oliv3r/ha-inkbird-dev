@@ -38,6 +38,9 @@
   },
   "entity": {
     "button": {
+      "probe_stop_alarm": {
+        "name": "Probe {probe} stop alarm"
+      },
       "stop_alarm": {
         "name": "Stop alarm"
       }
