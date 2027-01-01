@@ -109,22 +109,12 @@ class INKBIRDConfigFlow(ConfigFlow, domain=DOMAIN):
         self._title = title
         self._device_type = device_type
         if device_type == str(Model.IDT_34C_B):
-            return await self.async_step_pair()
+            return await self.async_step_pairing()
         return self._async_create()
 
     def _async_create(self) -> ConfigFlowResult:
         return self.async_create_entry(
             title=self._title, data={CONF_DEVICE_TYPE: self._device_type}
-        )
-
-    async def async_step_pair(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        """Ask the user to get ready to press the unit's power button."""
-        if user_input is not None:
-            return await self.async_step_pairing()
-        return self.async_show_form(
-            step_id="pair", description_placeholders={"name": self._title}
         )
 
     async def async_step_pairing(
@@ -152,13 +142,17 @@ class INKBIRDConfigFlow(ConfigFlow, domain=DOMAIN):
             self.hass, self.unique_id, connectable=True
         )
         if ble_device is None:
-            _LOGGER.debug("%s is not connectable right now", self.unique_id)
+            _LOGGER.warning("Pairing %s: not connectable right now", self.unique_id)
             return False
         try:
-            return await DeviceData(Model.IDT_34C_B).async_pair(ble_device)
+            paired = await DeviceData(Model.IDT_34C_B).async_pair(ble_device)
         except (BleakError, TimeoutError) as err:
-            _LOGGER.debug("Pairing %s failed: %s", self.unique_id, err)
+            _LOGGER.warning("Pairing %s failed: %s", self.unique_id, err)
             return False
+        _LOGGER.warning(
+            "Pairing %s: %s", self.unique_id, "confirmed" if paired else "no answer"
+        )
+        return paired
 
     async def async_step_paired(
         self, user_input: dict[str, Any] | None = None
@@ -172,7 +166,7 @@ class INKBIRDConfigFlow(ConfigFlow, domain=DOMAIN):
         """Offer to retry or to continue without pairing."""
         return self.async_show_menu(
             step_id="pair_failed",
-            menu_options=["pair", "skip_pair"],
+            menu_options=["pairing", "skip_pair"],
             description_placeholders={"name": self._title},
         )
 

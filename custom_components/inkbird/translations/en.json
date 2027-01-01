@@ -15,21 +15,17 @@
         },
         "description": "Choose a device to set up"
       },
-      "pair": {
-        "title": "Pair with {name}",
-        "description": "Select **Submit**, then press the power button on {name} once while its BL indicator blinks (within 30 seconds). This confirms the unit is yours."
-      },
       "pair_failed": {
         "title": "Pairing not confirmed",
         "description": "{name} did not confirm the button press. It may be out of range or connected to something else. Current firmware also works without pairing, but a future firmware may require it.",
         "menu_options": {
-          "pair": "Try again",
+          "pairing": "Try again",
           "skip_pair": "Attempt to continue without pairing"
         }
       }
     },
     "progress": {
-      "pairing": "Press the power button on {name} while its BL indicator blinks."
+      "pairing": "Pairing with {name}: wait until the Bluetooth (BL) symbol on its display blinks, then press the power button once. This confirms the unit is yours (30 seconds)."
     }
   },
   "exceptions": {
