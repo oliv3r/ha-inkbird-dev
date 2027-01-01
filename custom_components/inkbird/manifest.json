@@ -87,7 +87,7 @@
   "integration_type": "device",
   "iot_class": "local_push",
   "requirements": [
-    "inkbird-ble @ git+https://github.com/oliv3r/inkbird-ble@afbc417083d7d1c9b44822dc0d385086ab2bd211"
+    "inkbird-ble @ git+https://github.com/oliv3r/inkbird-ble@51f84146d3c51aba326c4ce0a1d81f5c7ea24f8a"
   ],
   "issue_tracker": "https://github.com/oliv3r/ha-inkbird-dev/issues",
   "version": "2026.12.4.1"
