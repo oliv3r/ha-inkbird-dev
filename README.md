@@ -30,9 +30,6 @@ adds the unit's settings as entities while it is connected:
 - **Probe 1-4 high alarm** and **low alarm** (disabled by default): the unit
   beeps when a probe passes it. Set 0 to turn an alarm off.
 - **Stop alarm** button
-- **Beep** button to find the unit: it briefly sets off an alarm on a
-  plugged-in probe, then silences it and restores that probe's alarm. Needs at
-  least one probe plugged in.
 
 All of these will be proposed upstream (to inkbird-ble and home-assistant/core)
 once they are confirmed working.
