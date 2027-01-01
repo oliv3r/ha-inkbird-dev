@@ -25,7 +25,7 @@
       }
     },
     "progress": {
-      "pairing": "Pairing with {name}: wait until the Bluetooth (BL) symbol on its display blinks, then press the power button once. This confirms the unit is yours (30 seconds)."
+      "pairing": "Pairing with {name}: wait until the Bluetooth (BL) symbol on its display blinks, then press the power button once.."
     }
   },
   "exceptions": {
