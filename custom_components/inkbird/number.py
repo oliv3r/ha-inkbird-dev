@@ -1,4 +1,4 @@
-"""Brightness and probe alarm temperatures for the INKBIRD IDT-34c-B."""
+"""Brightness, probe alarms and calibration for the INKBIRD IDT-34c-B."""
 
 from __future__ import annotations
 
@@ -28,6 +28,8 @@ from .entity import INKBIRDSettingEntity, has_settings
 PROBES = range(1, 5)
 # The unit's display levels (it refuses 0 and 100).
 BRIGHTNESS_LEVELS = (1, 99)
+# The manual's calibration range.
+CALIBRATION_RANGE = 7.0
 
 
 async def async_setup_entry(
@@ -35,7 +37,7 @@ async def async_setup_entry(
     entry: INKBIRDConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up brightness and alarm numbers."""
+    """Set up brightness, alarm and calibration numbers."""
     coordinator = entry.runtime_data
     if not has_settings(coordinator):
         return
@@ -45,6 +47,7 @@ async def async_setup_entry(
     for probe in PROBES:
         entities.append(INKBIRDProbeAlarmNumber(coordinator, probe, high=True))
         entities.append(INKBIRDProbeAlarmNumber(coordinator, probe, high=False))
+        entities.append(INKBIRDProbeCalibrationNumber(coordinator, probe))
     async_add_entities(entities)
 
 
@@ -117,4 +120,36 @@ class INKBIRDProbeAlarmNumber(INKBIRDSettingEntity, NumberEntity):
         low, high = (alarm.low, new) if self._high else (new, alarm.high)
         await self._async_command(
             lambda: self._data.async_set_probe_alarm(self._probe, low, high)
+        )
+
+
+class INKBIRDProbeCalibrationNumber(INKBIRDSettingEntity, NumberEntity):
+    """A probe's calibration offset, added to its readings."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_translation_key = "calibration"
+    _attr_device_class = NumberDeviceClass.TEMPERATURE_DELTA
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_native_min_value = -CALIBRATION_RANGE
+    _attr_native_max_value = CALIBRATION_RANGE
+    _attr_native_step = 0.1
+    _attr_mode = NumberMode.BOX
+
+    def __init__(
+        self, coordinator: INKBIRDActiveBluetoothProcessorCoordinator, probe: int
+    ) -> None:
+        """Initialize the calibration number."""
+        super().__init__(coordinator, f"probe_{probe}_calibration")
+        self._probe = probe
+        self._attr_translation_placeholders = {"probe": str(probe)}
+
+    @property
+    def native_value(self) -> float | None:
+        """Return the calibration offset."""
+        return self._data.settings.calibration.get(self._probe)
+
+    async def async_set_native_value(self, value: float) -> None:
+        """Set the calibration offset."""
+        await self._async_command(
+            lambda: self._data.async_set_probe_calibration(self._probe, value)
         )

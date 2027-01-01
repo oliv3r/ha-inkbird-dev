@@ -31,6 +31,9 @@ adds the unit's settings as entities while it is connected:
   beeps when a probe passes it. Set 0 to turn an alarm off.
 - **Stop alarm** button (all probes), plus **Probe 1-4 stop alarm** buttons
   (disabled by default)
+- **Probe 1-4 calibration** (±7 °C, added to the readings)
+- **Logging** switch for the unit's own temperature log (the LOG icon).
+  Turning it off clears the unit's clock, which also stops its probe timers.
 - **Pairing** when adding the unit: press its power button while the BL
   indicator blinks to confirm it is yours, as in the official app. If the unit
   does not answer you can attempt to continue without pairing, which current

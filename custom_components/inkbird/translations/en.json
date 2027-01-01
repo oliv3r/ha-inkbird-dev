@@ -46,6 +46,9 @@
       }
     },
     "number": {
+      "calibration": {
+        "name": "Probe {probe} calibration"
+      },
       "display_brightness": {
         "name": "Display brightness"
       },
@@ -62,6 +65,9 @@
       }
     },
     "switch": {
+      "logging": {
+        "name": "Logging"
+      },
       "sound": {
         "name": "Sound"
       }
