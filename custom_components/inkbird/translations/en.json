@@ -21,10 +21,10 @@
       },
       "pair_failed": {
         "title": "Pairing not confirmed",
-        "description": "{name} did not confirm the button press. It may be out of range, connected to something else, or its firmware may not support pairing.",
+        "description": "{name} did not confirm the button press. It may be out of range or connected to something else. Current firmware also works without pairing, but a future firmware may require it.",
         "menu_options": {
           "pair": "Try again",
-          "skip_pair": "Continue without pairing"
+          "skip_pair": "Attempt to continue without pairing"
         }
       }
     },

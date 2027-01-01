@@ -179,5 +179,5 @@ class INKBIRDConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_skip_pair(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Set up without pairing; the unit does not require it."""
+        """Set up without pairing; current firmware still accepts the login."""
         return self._async_create()

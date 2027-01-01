@@ -32,7 +32,8 @@ adds the unit's settings as entities while it is connected:
 - **Stop alarm** button
 - **Pairing** when adding the unit: press its power button while the BL
   indicator blinks to confirm it is yours, as in the official app. If the unit
-  does not answer you can continue without pairing; it works either way.
+  does not answer you can attempt to continue without pairing, which current
+  firmware still allows.
 
 All of these will be proposed upstream (to inkbird-ble and home-assistant/core)
 once they are confirmed working.
