@@ -28,8 +28,8 @@ from .entity import INKBIRDSettingEntity, has_settings
 PROBES = range(1, 5)
 # The unit's display levels (it refuses 0 and 100).
 BRIGHTNESS_LEVELS = (1, 99)
-# The manual's calibration range.
-CALIBRATION_RANGE = 7.0
+# The manual's calibration range, ±7 °C.
+CALIBRATION_RANGE = 12.6
 
 
 async def async_setup_entry(
@@ -76,12 +76,12 @@ class INKBIRDBrightnessNumber(INKBIRDSettingEntity, NumberEntity):
 
 
 class INKBIRDProbeAlarmNumber(INKBIRDSettingEntity, NumberEntity):
-    """A probe's high (target) or low alarm temperature; 0 turns it off."""
+    """A probe's high (target) or low alarm temperature; 0 °F turns it off."""
 
     _attr_device_class = NumberDeviceClass.TEMPERATURE
-    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_native_unit_of_measurement = UnitOfTemperature.FAHRENHEIT
     _attr_native_min_value = 0
-    _attr_native_max_value = 300
+    _attr_native_max_value = 572
     _attr_native_step = 1
     _attr_mode = NumberMode.BOX
 
@@ -128,8 +128,7 @@ class INKBIRDProbeCalibrationNumber(INKBIRDSettingEntity, NumberEntity):
 
     _attr_entity_category = EntityCategory.CONFIG
     _attr_translation_key = "calibration"
-    _attr_device_class = NumberDeviceClass.TEMPERATURE_DELTA
-    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+    _attr_native_unit_of_measurement = UnitOfTemperature.FAHRENHEIT
     _attr_native_min_value = -CALIBRATION_RANGE
     _attr_native_max_value = CALIBRATION_RANGE
     _attr_native_step = 0.1

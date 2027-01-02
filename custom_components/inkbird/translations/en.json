@@ -14,18 +14,7 @@
           "address": "Device"
         },
         "description": "Choose a device to set up"
-      },
-      "pair_failed": {
-        "title": "Pairing not confirmed",
-        "description": "{name} did not confirm the button press. It may be out of range or connected to something else. Current firmware also works without pairing, but a future firmware may require it.",
-        "menu_options": {
-          "pairing": "Try again",
-          "skip_pair": "Attempt to continue without pairing"
-        }
       }
-    },
-    "progress": {
-      "pairing": "Pairing with {name}: wait until the Bluetooth (BL) symbol on its display blinks, then press the power button once."
     }
   },
   "exceptions": {
@@ -70,6 +59,25 @@
       },
       "sound": {
         "name": "Sound"
+      }
+    }
+  },
+  "issues": {
+    "pairing_required": {
+      "title": "Press the power button on {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Pair {name}",
+            "description": "{name} was paired before and now refuses to connect until it is paired again. Select **Submit**, then press its power button once when the Bluetooth (BL) symbol on the display blinks."
+          }
+        },
+        "progress": {
+          "pairing": "Waiting for {name}: press its power button once when the BL symbol blinks."
+        },
+        "abort": {
+          "not_paired": "{name} was not paired. Make sure it is switched on and in range, then try again."
+        }
       }
     }
   }

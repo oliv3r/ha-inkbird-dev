@@ -7,6 +7,8 @@ from homeassistant.core import HomeAssistant
 
 from .const import CONF_DEVICE_DATA, CONF_DEVICE_TYPE
 from .coordinator import INKBIRDActiveBluetoothProcessorCoordinator, INKBIRDConfigEntry
+from .entity import has_settings
+from .repairs import async_track_pairing
 
 PLATFORMS: list[Platform] = [
     Platform.BUTTON,
@@ -28,6 +30,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: INKBIRDConfigEntry) -> N
     await coordinator.async_init()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    if has_settings(coordinator):
+        async_track_pairing(hass, entry)
     # only start after all platforms have had a chance to subscribe
     entry.async_on_unload(coordinator.async_start())
 
