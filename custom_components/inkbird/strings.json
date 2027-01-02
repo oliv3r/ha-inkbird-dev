@@ -69,7 +69,7 @@
         "step": {
           "init": {
             "title": "Pair {name}",
-            "description": "{name} was paired before and now refuses to connect until it is paired again. Select **Submit**, then press its power button once when the Bluetooth (BL) symbol on the display blinks."
+            "description": "{name} refuses to connect until it is paired. Select **Submit**, then press its power button once when the Bluetooth (BL) symbol on the display blinks."
           }
         },
         "progress": {
